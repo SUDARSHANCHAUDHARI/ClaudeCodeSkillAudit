@@ -90,7 +90,7 @@ def main():
 
     print(f"📊 SUMMARY")
     used = sum(1 for r in rows if r['use_count'] > 0)
-    print(f"  Used at least once: {used}/{len(rows)} ({100*used/len(rows):.0f}%)")
+    print(f"  Used at least once: {used}/{len(rows)} ({100*used/max(len(rows), 1):.0f}%)")
     print(f"  Ghosts (>30d, 0 uses): {len(ghost)}")
     print(f"  Stale (>90d idle): {len(stale)}")
     print(f"  No tracking data: {len(no_usage_file)}")
